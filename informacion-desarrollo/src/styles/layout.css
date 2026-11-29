@@ -9,15 +9,6 @@
 .row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
 .stack>*+*{margin-top:1rem}
 .head{margin-bottom:2rem}.head h2{margin-top:.6rem;max-width:20ch}
-.hdr{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.7rem}
-.nav{display:flex;gap:.25rem;align-items:center}
-.menu-btn{display:none}
-@media (max-width:62rem){
-  .menu-btn{display:inline-flex}
-  .nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;align-items:stretch;background:var(--surface);padding:.75rem 1rem 1rem;border-bottom:1px solid var(--line)}
-  .nav.open{display:flex}
-}
 .hero{padding-block:clamp(3.5rem,9vw,7rem) 0}
 .hero-grid{display:grid;gap:3rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));align-items:center;padding-bottom:5rem}
 .hero-grid>:first-child{grid-column:span 1}

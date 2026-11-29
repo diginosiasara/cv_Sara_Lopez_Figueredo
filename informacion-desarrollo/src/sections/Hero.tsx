@@ -2,7 +2,7 @@ import { useState, type CSSProperties } from 'react';
 import { ArrowDown, Check, Download, Sparkles } from 'lucide-react';
 import { profile as p } from '../data/profile';
 import { buildCV, downloadText } from '../lib/cv';
-import foto from '../assets/sara.webp';
+import foto from '../assets/sara-ia.webp';
 import { ECG } from '../components/Pulse';
 import { ExtLink } from '../components/ExtLink';
 
@@ -29,8 +29,7 @@ export function Hero() {
       <aside className="card on-dark" aria-label="Resumen">
         <div className="photo-wrap">
           <span className="ring" aria-hidden="true" />
-          <img src={foto} width={640} height={640} fetchPriority="high" alt="Retrato de Sara López-Figueredo Sainz sonriendo, con blazer azul, frente a un monitor con código" />
-          {['IA', 'SQL', 'ARIA', 'PWA', 'MCP'].map((t, i) => <span key={t} className={`float f${i}`} aria-hidden="true">{t}</span>)}
+          <img src={foto} width={640} height={640} fetchPriority="high" alt="Ilustración de Sara López-Figueredo Sainz sonriendo, rodeada de iconos de IA, código, bases de datos y nube" />
         </div>
         <div className="term" aria-hidden="true"><div className="winbar"><i /><i /><i /><span>sara.ts</span></div><p>$ sara --perfil</p><p>&gt; software · IA · datos · salud</p><p>&gt; producto real, probado, accesible<b className="caret" /></p></div>
         <dl className="grid" style={{ gridTemplateColumns: 'repeat(3,1fr)', textAlign: 'center', margin: '1.2rem 0' }}>{p.facts.map(([n, l]) => <div key={l}><dt className="sr-only">{l}</dt><dd><strong style={{ fontSize: '1.4rem' }} aria-label={n}><span className="count" aria-hidden="true" data-suf={n.replace(/[0-9]/g, '')} style={{ '--to': parseInt(n) } as CSSProperties} /></strong><br /><small className="muted">{l}</small></dd></div>)}</dl>

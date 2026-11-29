@@ -4,11 +4,11 @@ export type Prefs = {
   theme: 'auto' | 'light' | 'dark'; size: number; space: number;
   dys: boolean; contrast: boolean; cb: boolean; motion: boolean; links: boolean; focus: boolean; ruler: boolean;
 };
-const KEY = 'sl-prefs';
+const KEY = 'sl-prefs2';
 const mq = (q: string) => typeof matchMedia !== 'undefined' && matchMedia(q).matches;
 const defaults = (): Prefs => ({
   theme: 'auto', size: 0, space: 0, dys: false, cb: false, links: false, focus: false, ruler: false,
-  contrast: mq('(prefers-contrast: more)'), motion: !mq('(prefers-reduced-motion: reduce)'),
+  contrast: mq('(prefers-contrast: more)'), motion: true,
 });
 const load = (): Prefs => { try { return { ...defaults(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return defaults(); } };
 

@@ -5,7 +5,7 @@ import { Timeline } from '../components/Timeline';
 import { SectionHead } from '../components/SectionHead';
 import { Reveal } from '../components/Reveal';
 
-const kpis: [number, string][] = [[19, 'años de trayectoria laboral'], [4, 'destinos en Atención Primaria y hospital'], [6, 'acciones formativas como docente']];
+const kpis: [number, string][] = [[19, 'años de trayectoria laboral'], [5, 'destinos en Atención Primaria y hospital'], [60, 'meses certificados en el sistema sanitario público'], [6, 'acciones formativas como docente']];
 export function Experience() {
   const [lane, setLane] = useState(-1);
   const list = experience.map((r, i) => [r, i] as const).filter(([r]) => lane < 0 || r.lane === lane);

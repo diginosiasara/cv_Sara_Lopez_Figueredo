@@ -10,3 +10,7 @@
 - `src/hooks/` → comportamiento (preferencias persistentes, scrollspy, lectura en voz alta).
 - `src/lib/` → utilidades sin UI (generación del CV).
 - `src/styles/` → `tokens` · `base` · `layout` · `components` · `motion` · `a11y`.
+
+## Asistente IA y modelos
+- `src/lib/ai.ts` (motores: Ollama, compatible OpenAI, Claude API, modo local), `src/lib/knowledge.ts` (búsqueda en el CV), `src/hooks/useChat.ts`, `src/components/ChatBot.tsx`.
+- `public/modelos-ia/` → página de configuración (`index.html`, `modelos.css`, `modelos.js`); se publica en `/modelos-ia/`.
