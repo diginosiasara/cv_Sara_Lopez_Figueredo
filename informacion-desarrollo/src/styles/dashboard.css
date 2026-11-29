@@ -1,0 +1,21 @@
+/* PANEL DE DATOS: KPIs, anillo, barras y resultados filtrables. */
+.kpis{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));margin-bottom:1.8rem}
+.kpi{text-align:center}.kpi strong{display:block;font:700 2.6rem var(--font-display);color:var(--accent-2)}
+.psearch{max-width:36rem;margin-bottom:1.5rem}.pfield{position:relative}.pfield svg{position:absolute;left:1rem;top:50%;translate:0 -50%;color:var(--muted)}.pfield .field{padding-left:2.7rem;background:rgb(255 255 255/.08);border-color:var(--line-d);color:#fff}
+.dash{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))}
+.dash h3{margin:0 0 1rem}
+.donut{position:relative;width:min(15rem,100%);aspect-ratio:1;margin:0 auto 1.2rem}.donut svg{width:100%}
+.donut circle{fill:none;stroke-width:18;cursor:pointer;transition:opacity .3s,stroke-dasharray .8s;animation:seg 1.1s ease both}
+.mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}.mid strong{font:700 2.3rem var(--font-display)}
+.bars{display:grid;gap:.15rem}
+.bars button{display:grid;grid-template-columns:minmax(6rem,42%) 1fr 2.4rem;align-items:center;gap:.6rem;width:100%;min-height:2.6rem;padding:.2rem .55rem;border:2px solid transparent;border-radius:.7rem;background:none;color:inherit;font:inherit;font-size:.85rem;text-align:left;cursor:pointer;transition:background .2s}
+.bars button:hover{background:rgb(255 255 255/.08)}.bars button[aria-pressed=true]{border-color:var(--accent-2);background:rgb(255 255 255/.1)}
+.bl{display:flex;align-items:center;gap:.5rem;line-height:1.25}.dotc{flex:none;display:inline-block;width:.75rem;height:.75rem;border-radius:50%}
+.bt{height:.6rem;border-radius:1rem;background:rgb(255 255 255/.14);overflow:hidden}.bt i{display:block;height:100%;width:var(--w);border-radius:1rem;background:var(--c,var(--accent-2));transition:width .6s ease;animation:bar 1s ease both}
+.bars b{text-align:right}
+.res{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}
+.res li{animation:pop .45s ease both}.res .card{height:100%;padding:1rem}.res h4{margin:.6rem 0 0;font-size:1rem;line-height:1.35}.res .tags{margin-top:.8rem}
+@keyframes seg{from{stroke-dasharray:0 var(--C)}}
+@keyframes bar{from{width:0}}
+@keyframes pop{from{opacity:0;transform:translateY(.6rem) scale(.97)}}
+[data-focus=on] .donut{display:none}
