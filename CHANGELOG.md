@@ -15,8 +15,10 @@
 ### Añadido (portada)
 - Catálogo de formación desplegable bajo el botón «Catálogo completo de formación»: 266 cursos por 9 grupos, con buscador y filtro por año.
 
-### Asistente (14-nov)
-- Asistente de búsqueda con el avatar de la autora: índice de 78 páginas, 1.099 fragmentos y 266 cursos; generador `scripts/construir_indice_asistente.py`.
+### Asistente y calidad (15-nov)
+- **IA integrada en el navegador** (`modelo-ia/js/motor-local.js`): WebLLM sobre WebGPU y IA de Chrome (Prompt API), sin servidor ni programas aparte. Librería y `.wasm` empaquetados en `vendor/web-llm/`; empaquetado opcional de pesos con `scripts/descargar_modelo.py`; oferta de activación con barra de progreso accesible; ajustes con compatibilidad, descarga y borrado.
+- Nuevo módulo `modelo-ia/`: chat con modelos de IA configurables (Ollama, compatibles con OpenAI, Gemini), perfiles, lectura en voz alta, dictado, fuentes citadas, streaming, detener/regenerar/copiar y gestión de errores con alternativa sin IA. Sustituye al asistente de solo búsqueda.
+- Comprobador `scripts/comprobar_sitio.py` y flujo de GitHub Actions.
 
 ### Rutas del Alma y documentación (14-nov)
 - Sección literaria de la portada: botón «Descubrir el universo» hacia la web oficial y nuevo botón a Amazon; botones con estilo propio (el dorado nunca llegó al CSS compilado); nodo `Book` en el JSON-LD; `llms.txt` y `llms-full.txt` actualizados.

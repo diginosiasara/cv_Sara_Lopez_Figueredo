@@ -73,8 +73,10 @@
 - JSON-LD de la portada: nodo `Book` (`Rutas del Alma: Viajes Internos y Despertar Colectivo`) dentro de la serie `Rutas del Alma: Ecos y Sombras`, con la autora como `Person`.
 - Nomenclatura pendiente de unificar: la portada dice «Ruta del Alma: Viajes internos y despertar»; la web oficial dice «Rutas del Alma: Viajes Internos y Despertar Colectivo».
 
-### Asistente DigiNOSIA (14-nov-2026)
-- Botón con el avatar (abajo a la derecha, sobre «Escuchar») en 89 páginas. **Busca** en el contenido de la web (páginas, 74 artículos del blog y 266 cursos del catálogo) y devuelve enlaces con el fragmento relevante. **No usa IA generativa**, no hace llamadas a ningún servidor y no guarda las preguntas. Atajos: ¿Qué experiencia tiene Sara?, Cursos de Power BI, Artículos sobre teleasistencia, ¿Qué es Rutas del Alma?, ¿Cómo puedo contactar?
-- Archivos: `assets/asistente/asistente.js`, `asistente.css`, `avatar.webp` e `indice.js` (el índice, que se carga solo al abrir el panel).
-- **Mantenimiento:** el índice es una copia del contenido. Tras cambiar páginas, artículos o cursos, ejecuta `python3 scripts/construir_indice_asistente.py` (necesita `beautifulsoup4` y `lxml`) y publica `assets/asistente/indice.js`. Si no, el asistente responderá con información antigua.
-- Evolución posible: sustituir la búsqueda por un modelo (Ollama local o una API detrás de un backend) manteniendo esta interfaz; hoy no existe esa conexión.
+### Asistente DigiNOSIA · `modelo-ia/` (15-nov-2026)
+- Botón con el avatar en 89 páginas (y chat a pantalla completa en `modelo-ia/index.html`). Por defecto **busca** en el contenido de la web sin IA; se puede **conectar un modelo** (Ollama, LM Studio, llama.cpp, Gemini, OpenRouter u otro servidor compatible con OpenAI) mediante **perfiles de configuración** y **lee las respuestas en voz alta**. Guía completa y solución de problemas en `modelo-ia/README.md`.
+- **IA integrada en el navegador** (sin Ollama ni programas aparte): WebLLM + WebGPU, con la librería y los `.wasm` empaquetados; los pesos del modelo se descargan una vez de Hugging Face o se empaquetan con `modelo-ia/scripts/descargar_modelo.py`. También IA integrada de Chrome. Detalles y límites en `modelo-ia/README.md`.
+- Mantenimiento: tras cambiar contenidos, `python3 modelo-ia/scripts/construir_indice.py`. Las pruebas están en `modelo-ia/tests/` y se ejecutan en GitHub Actions.
+
+### Control de calidad (15-nov-2026)
+- `python3 scripts/comprobar_sitio.py` (también en `.github/workflows/calidad.yml`): enlaces y recursos rotos, canonical, metadatos, JSON-LD, páginas `noindex` dentro del sitemap, DNI/NIE y claves publicados, y que el índice del asistente esté al día. Con `--publicacion` exige que no se publiquen `_desarrollo/` ni `.git`.
