@@ -1,0 +1,16 @@
+/* EXPERIENCIA: línea del tiempo por carriles y tarjetas de puesto. */
+.tl{margin:0 0 1.5rem;padding:1rem 1rem .6rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.tl-axis,.tl-track{position:relative}.tl-axis{height:1.4rem;margin-left:0}.tl-axis span{position:absolute;translate:-50% 0;font:.72rem var(--mono);color:var(--muted)}.tl-now-l{color:var(--accent)!important;font-weight:700}
+.tl-lane{margin-bottom:.7rem;transition:opacity .3s}.tl-lane[data-dim=true]{opacity:.25}
+.tl-name{display:block;margin-bottom:.2rem;font-size:.78rem;font-weight:700}
+.tl-track{height:1.6rem;border-radius:.5rem;background:color-mix(in srgb,var(--line) 45%,transparent)}
+.tl-grid{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}.tl-now{position:absolute;top:-.4rem;bottom:-.4rem;width:2px;background:var(--accent);animation:blink 2s steps(2) infinite}
+.tl-bar{position:absolute;top:.2rem;bottom:.2rem;border-radius:.4rem;background:var(--c);transition:transform .2s,box-shadow .2s;animation:bar 1s ease both;transform-origin:left}
+.tl-bar:hover,.tl-bar:focus-visible{transform:scaleY(1.35);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 35%,transparent)}
+.l0{--c:var(--accent)}.l1{--c:#e69f00}.l2{--c:#7c8da3}
+.lane-tag{padding:.15rem .7rem;border-radius:99rem;border:2px solid var(--c);font-size:.75rem;font-weight:700}
+.chips.lt{margin-bottom:.4rem}.chips.lt .chip{border-color:var(--line)}.chips.lt .chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.rel{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.85rem}.rel span{font-weight:700}
+.rel a.tag{text-decoration:none;color:var(--accent);border:1px solid var(--accent)}.rel a.tag::before{content:"→ "}
+.timeline .card{scroll-margin-top:6rem}
+@media (max-width:40rem){.tl-axis span:nth-child(odd){display:none}}

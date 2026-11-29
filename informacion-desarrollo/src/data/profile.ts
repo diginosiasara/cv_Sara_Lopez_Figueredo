@@ -18,4 +18,4 @@ export const profile = {
   ],
   practices: ['Arquitectura en capas y responsabilidad única', 'Pruebas unitarias y end-to-end', 'Accesibilidad ARIA, teclado, contraste', 'SEO técnico, PWA y rendimiento', 'Privacidad: datos en el dispositivo y claves con hash', 'Documentación de cada proyecto'],
 };
-export const nav: [string, string][] = [['que-hago', 'Qué hago'], ['competencias', 'Competencias'], ['formacion', 'Formación'], ['experiencia', 'Experiencia'], ['panel', 'Panel'], ['proyectos', 'Proyectos'], ['contacto', 'Contacto']];
+export const nav: [string, string][] = [['que-hago', 'Qué hago'], ['competencias', 'Competencias'], ['experiencia', 'Experiencia'], ['formacion', 'Formación'], ['panel', 'Panel'], ['proyectos', 'Proyectos'], ['contacto', 'Contacto']];
