@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://diginosiasara.github.io/cv_Sara_Lopez_Figueredo/informacion-desarrollo/sitemap.xml
