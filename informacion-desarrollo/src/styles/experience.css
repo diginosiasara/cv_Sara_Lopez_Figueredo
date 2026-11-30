@@ -14,3 +14,13 @@
 .rel a.tag{text-decoration:none;color:var(--accent);border:1px solid var(--accent)}.rel a.tag::before{content:"→ "}
 .timeline .card{scroll-margin-top:6rem}
 @media (max-width:40rem){.tl-axis span:nth-child(odd){display:none}}
+
+/* Etiquetas: experiencia vs formación */
+.kd{display:inline-block;padding:.05rem .5rem;margin-right:.3rem;border-radius:.4rem;font:700 .64rem var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.kd.ex{background:var(--accent);color:var(--surface)}.kd.fo{background:#6f8bff;color:#06182b}
+.tl-legend{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:0 0 .8rem;font-size:.78rem}.tl-legend li{display:flex;align-items:center;gap:.4rem}
+.sw{display:inline-block;width:1.4rem;height:.6rem;border-radius:.3rem;background:var(--accent)}.sw.dia{width:.7rem;height:.7rem;border-radius:.1rem;rotate:45deg;background:#6f8bff}.sw.live{background:var(--gold)}
+.l3{--c:#6f8bff}
+.tl-mark{position:absolute;top:50%;width:.85rem;height:.85rem;translate:-50% -50%;rotate:45deg;background:var(--c);border:2px solid var(--surface);border-radius:.15rem;transition:scale .2s}
+.tl-mark:hover,.tl-mark:focus-visible{scale:1.5}.tl-mark.live{background:var(--gold);animation:beat 2s infinite}
+.live .yr{animation:beat 2s ease-in-out infinite}.live .pill{background:var(--gold);color:#201400}

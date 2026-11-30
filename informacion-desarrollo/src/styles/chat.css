@@ -24,3 +24,22 @@
 .aporta{color:#fff;border-color:transparent}
 .card.aporta,.card.aporta:hover,.card.aporta:focus-within{background:linear-gradient(135deg,#06182b,#12467a) padding-box,linear-gradient(135deg,var(--accent-2),var(--gold),#6f8bff) border-box;border-color:transparent;color:#fff}
 .aporta h3{color:#fff}
+
+/* Lectura, acciones y ajustes en el chat */
+.acts{display:flex;gap:.4rem;margin-top:.5rem}
+.acts button{display:inline-flex;align-items:center;gap:.35rem;min-height:2.5rem;padding:.2rem .7rem;border:1.5px solid var(--accent);border-radius:99rem;background:none;color:var(--accent);font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+.acts button:hover,.acts button[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.icon-btn[aria-pressed=true]{background:var(--accent-2);color:#04202b}
+.cs{flex:1;overflow:auto;padding:1rem;display:grid;align-content:start;gap:.8rem}
+.cs fieldset{border:1px solid var(--line);border-radius:1rem;padding:.7rem .9rem;margin:0}.cs legend{padding:0 .4rem;font-weight:700;color:var(--accent);font-size:.85rem}
+.cs label{display:block;margin:.5rem 0;font-weight:600;font-size:.85rem}
+.cs select,.cs input:not([type=checkbox],[type=range]){display:block;width:100%;min-height:2.6rem;margin-top:.25rem;padding:.4rem .7rem;border:2px solid var(--line);border-radius:.7rem;background:var(--bg);color:var(--ink);font:inherit}
+.cs input[type=range]{width:100%;margin-top:.4rem}.cs .chk{display:flex;gap:.6rem;align-items:center;font-weight:500}.cs .chk input{width:1.2rem;height:1.2rem;margin:0}
+
+/* Scroll del chat, ampliar, fuentes y regenerar */
+.log,.cs,.panel{overscroll-behavior:contain}.chat.big{width:min(44rem,100% - 2rem);height:min(46rem,calc(100dvh - 6rem))}
+.to-bottom{position:absolute;left:50%;translate:-50% 0;bottom:6.8rem;z-index:2;display:inline-flex;align-items:center;gap:.3rem;min-height:2.4rem;padding:.2rem .9rem;border:0;border-radius:99rem;background:var(--accent);color:var(--surface);font:700 .78rem inherit;box-shadow:var(--shadow);cursor:pointer;animation:pop .25s ease both}
+.srcs{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;margin-top:.5rem;font-size:.72rem;color:var(--muted)}
+.srcs button{min-height:2.2rem;padding:.1rem .6rem;border:1px solid var(--line);border-radius:99rem;background:var(--surface);color:var(--accent);font:600 .72rem inherit;cursor:pointer}.srcs button:hover{background:var(--soft)}
+.acts-done li{margin-top:.2rem}
+@media (max-width:48rem){.hide-sm{display:none}}

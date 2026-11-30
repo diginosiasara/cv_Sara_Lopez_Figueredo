@@ -1,0 +1,22 @@
+/* RESPONSIVE: ahorro de scroll y adaptación móvil · tablet · escritorio · pantalla grande · horizontal · táctil · impresión. */
+.sec{padding-block:clamp(2rem,5vw,4rem)}.head{margin-bottom:1.2rem}h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
+.card{padding:1.1rem}.hero{padding-block:clamp(2.5rem,7vw,5rem) 0}.hero-grid{gap:2rem;padding-bottom:3rem}
+.more{justify-content:center;margin-top:1rem}.hashtags{display:flex;flex-wrap:wrap;gap:.3rem .7rem;font:600 .8rem var(--mono);color:var(--accent-2)}.kw{margin-top:1.5rem;font-size:.8rem}
+.acts-done{margin-top:.5rem;font-size:.8rem;color:var(--accent);font-weight:700}
+#panel,#proyectos,#ruta{content-visibility:auto;contain-intrinsic-size:auto 36rem}
+.fab,.fab-chat{bottom:max(1rem,env(safe-area-inset-bottom))}.fab{right:max(1rem,env(safe-area-inset-right))}.fab-chat{left:max(1rem,env(safe-area-inset-left))}
+img,svg,video{max-width:100%;height:auto}
+@media (min-width:90rem){html{font-size:106.25%}.wrap,.bar{width:min(1400px,100% - 4rem)}}
+@media (max-width:48rem){.card{padding:.9rem}.kpis{grid-template-columns:repeat(2,1fr)}.route{padding-left:3.5rem}.yr{left:-3.5rem;width:2.5rem;height:2.5rem;font-size:.65rem}.route::before{left:1.2rem}.hero-grid{padding-bottom:2rem}.acc>summary small{display:none}.btn{padding-inline:1rem}.timeline{padding-left:1.6rem}.dot{left:-1.55rem}}
+@media (max-width:30rem){.wrap{width:calc(100% - 1.2rem)}.res{grid-template-columns:1fr}.bars button{grid-template-columns:minmax(5rem,45%) 1fr 2rem;font-size:.8rem}.fab span{display:none}}
+@media (max-height:32rem) and (orientation:landscape){.hdr{position:static}.chat{height:calc(100dvh - 1rem);bottom:.5rem}.panel{max-height:calc(100dvh - 1rem);bottom:.5rem}}
+@media (hover:none){.card:hover,.btn:hover,.tag:hover{transform:none}}
+@media print{.hdr,.fab,.fab-chat,.chat,.panel,.marquee,.progress,.aurora,.nodes,.rain,.ecg,.more{display:none!important}body{background:#fff;color:#000}.dark{background:#fff;color:#000}.reveal{opacity:1!important;transform:none!important}.sec{padding-block:1rem}}
+
+/* AHORRO DE SCROLL (2.ª pasada) */
+.sec{padding-block:clamp(1.5rem,3.6vw,2.8rem)}.head{margin-bottom:.8rem}.head h2::after{margin-top:.6rem;width:3rem}
+.card{padding:.95rem}.card h3{margin-block:.6rem .3rem}.grid{gap:.75rem}.timeline,.route{gap:.7rem}.kpis{margin-bottom:1rem}
+.hero-grid{gap:1.5rem;padding-bottom:1.5rem}.photo-wrap{width:min(16rem,72%);margin-bottom:1rem}.ecg{height:3.5rem;margin-top:-1.5rem}.ecg.alt{height:2rem}
+.marquee{padding:.5rem 0;margin-top:-.8rem}
+.to-top{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 3.7rem);z-index:70;width:2.9rem;padding:0;border-radius:50%;box-shadow:var(--shadow);animation:pop .25s ease both}
+@media (max-width:48rem){.term,.hashtags li:nth-child(n+7){display:none}.photo-wrap{width:min(11rem,56%)}.hero-grid{gap:1rem}}

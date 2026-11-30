@@ -1,7 +1,7 @@
 /** Recorrido técnico verificado en el catálogo de cursos (fechas y horas certificadas). */
 export type Kind = 'cert' | 'curso' | 'ia' | 'docencia';
-export type Hito = { y: string; k: Kind; t: string; e: string; h?: number; approx?: boolean; tags: string[] };
-export const KINDS: Record<Kind, string> = { cert: 'Certificado de profesionalidad', curso: 'Curso', ia: 'IA', docencia: 'Docencia' };
+export type Hito = { y: string; k: Kind; t: string; e: string; h?: number; approx?: boolean; tags: string[]; live?: boolean };
+export const KINDS: Record<Kind, string> = { cert: 'Certificado de profesionalidad', curso: 'Curso', ia: 'IA', docencia: 'Experiencia docente' };
 export const ruta: Hito[] = [
   { y: '2009', k: 'curso', t: 'Herramientas software de análisis de datos', e: 'Servicio Regional de Empleo · Comunidad de Madrid', h: 109, tags: ['Datos'] },
   { y: '2014', k: 'curso', t: 'Aplicación del cloud computing', e: 'CEIM / IFE · Comunidad de Madrid', h: 20, tags: ['Cloud'] },
@@ -20,5 +20,6 @@ export const ruta: Hito[] = [
   { y: '2025', k: 'curso', t: 'Formación avanzada Backend: Python, Flask y Django', e: 'Bejob · IBM SkillsBuild', h: 70, tags: ['Python', 'Flask', 'Django'] },
   { y: '2025', k: 'curso', t: 'Django, Python con IA y testing y debugging de software', e: 'Udemy', h: 66, tags: ['Django', 'Python', 'Testing'] },
   { y: '2025', k: 'docencia', t: 'IFCD0110 Confección y publicación de páginas web · docente', e: 'Centro Aranda Schola', tags: ['Docencia', 'Web'] },
+  { y: '2026', k: 'cert', t: 'IFCD0112 Programación con lenguajes orientados a objetos y bases de datos relacionales', e: 'Certificado de profesionalidad · cursando actualmente', live: true, tags: ['POO', 'Bases de datos relacionales'] },
 ];
 export const totalHours = Math.round(ruta.reduce((a, r) => a + (r.k === 'docencia' ? 0 : r.h || 0), 0));

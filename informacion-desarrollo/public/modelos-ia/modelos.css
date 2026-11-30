@@ -22,3 +22,5 @@ input[type=range]{width:100%;margin-top:.5rem}.adv{display:grid;gap:0 1rem;grid-
 code{padding:.1rem .4rem;border-radius:.4rem;background:color-mix(in srgb,var(--ac) 16%,transparent);font-size:.88em}
 .warn{margin:1rem 0 3rem;padding:1rem;border-left:4px solid var(--gold);color:var(--mut)}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.hint{color:var(--mut);font-size:.85rem;margin:.6rem 0 0}fieldset .btn{margin-top:.4rem}

@@ -19,3 +19,13 @@
 @keyframes bar{from{width:0}}
 @keyframes pop{from{opacity:0;transform:translateY(.6rem) scale(.97)}}
 [data-focus=on] .donut{display:none}
+
+/* Paneles desplegables y filas compactas */
+.kpis-s{gap:.6rem;margin-bottom:1rem;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr))}.kpis-s .card{padding:.6rem .5rem}.kpis-s .kpi strong{font-size:1.7rem}.kpis-s .muted{font-size:.75rem;line-height:1.2;display:block}
+.acc{margin-bottom:.7rem;background:rgb(255 255 255/.06);border:1px solid var(--line-d);border-radius:var(--r);overflow:hidden}
+.acc>summary{display:flex;align-items:center;gap:.7rem;min-height:3.2rem;padding:.4rem 1rem;text-decoration:none;list-style:none;cursor:pointer}
+.acc>summary::-webkit-details-marker{display:none}.acc-t{flex:1;font:700 1.05rem var(--font-display)}.acc>summary small{color:var(--accent-2);font:.75rem var(--mono)}
+.acc[open]>summary{border-bottom:1px solid var(--line-d)}.acc>summary svg{transition:rotate .3s}.acc[open]>summary svg{rotate:180deg}
+.acc-b{padding:1rem;animation:pop .35s ease both}.acc-2{display:grid;gap:1.2rem 2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));align-items:start}.acc-2 h3{margin:0 0 .5rem;font-size:1rem}
+.donut{width:min(13rem,100%);margin:0 auto}
+.res{grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.5rem}.res .card{padding:.7rem .85rem}.res h4{font-size:.9rem;margin:.3rem 0 0}.res .tags{margin-top:.5rem;gap:.3rem}.res .tag{font-size:.72rem;padding:.1rem .5rem}

@@ -1,7 +1,8 @@
 /* Configuración del asistente. Guarda en localStorage 'sl-ai' (el mismo que lee el chat). */
 const KEY = 'sl-ai';
 const D = { mode: 'auto', ollama: { url: 'http://localhost:11434', model: '' }, openai: { url: 'http://localhost:1234/v1', key: '', model: '' }, anthropic: { key: '', model: 'claude-haiku-5-5' },
-  adv: { temp: 0.4, maxTokens: 700, useCV: true, stream: true, k: 4, timeout: 60, remember: true, system: 'Eres el asistente del portfolio de Sara López-Figueredo Sainz. Responde en español, breve y amable, usando solo el contexto aportado. Si no sabes algo, dilo y sugiere contactar por email.' } };
+  voice: { auto: false, name: '', rate: 1, pitch: 1, volume: 1 },
+  adv: { style: 'normal', hist: 6, persist: false, tools: true, temp: 0.4, maxTokens: 700, useCV: true, stream: true, k: 4, timeout: 60, remember: true, system: 'Eres el asistente del portfolio de Sara López-Figueredo Sainz. Responde en español, breve y amable, usando solo el contexto aportado. Si no sabes algo, dilo y sugiere contactar por email.' } };
 const $ = s => document.querySelector(s), fields = [...document.querySelectorAll('[name]')];
 const get = (o, p) => p.split('.').reduce((a, k) => a?.[k], o);
 const put = (o, p, v) => { const a = p.split('.'), l = a.pop(); a.reduce((x, k) => x[k] ??= {}, o)[l] = v; };
@@ -51,4 +52,15 @@ $('#f').addEventListener('input', sync);
 $('#detect').addEventListener('click', detect);
 $('#reset').addEventListener('click', () => { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY + '-keys'); fill(structuredClone(D)); say('Configuración restablecida (modo Automático).', 'ok'); });
 $('#preset').addEventListener('change', e => { if (e.target.value) { $('[name="openai.url"]').value = e.target.value; } });
-fill(load());
+function voices() {
+  const s = $('[name="voice.name"]'); if (!('speechSynthesis' in window)) return;
+  const want = s.value || load().voice.name, l = speechSynthesis.getVoices().sort((a, b) => b.lang.startsWith('es') - a.lang.startsWith('es'));
+  s.replaceChildren(new Option('Predeterminada del sistema', ''), ...l.map(v => new Option(`${v.name} (${v.lang})`, v.name))); s.value = want;
+}
+$('#tv').addEventListener('click', () => {
+  if (!('speechSynthesis' in window)) return say('Tu navegador no admite lectura en voz alta.', 'err');
+  const c = read().voice, u = new SpeechSynthesisUtterance('Hola, soy el asistente de Sara. Así sonará la lectura de mis respuestas.'), v = speechSynthesis.getVoices().find(x => x.name === c.name);
+  u.lang = v?.lang || 'es-ES'; if (v) u.voice = v; u.rate = c.rate; u.pitch = c.pitch; u.volume = c.volume; speechSynthesis.cancel(); speechSynthesis.speak(u);
+});
+if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', voices);
+voices(); fill(load());

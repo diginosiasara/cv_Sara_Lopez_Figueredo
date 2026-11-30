@@ -46,6 +46,10 @@
 
   <details><summary>3 · Configuración avanzada</summary>
     <div class="adv">
+      <label>Estilo de respuesta<select name="adv.style"><option value="breve">Breve</option><option value="normal">Normal</option><option value="detallada">Detallada</option></select></label>
+      <label>Mensajes de historial enviados al modelo<input name="adv.hist" type="number" min="0" max="20"></label>
+      <label class="chk"><input name="adv.persist" type="checkbox"> Recordar la conversación en este navegador</label>
+      <label class="chk"><input name="adv.tools" type="checkbox"> Modo agente: el asistente puede ejecutar acciones en la página (ir a secciones, filtrar, ajustar accesibilidad, descargar el CV)</label>
       <label>Creatividad (temperatura): <output id="tout"></output><input name="adv.temp" type="range" min="0" max="1.5" step="0.1"></label>
       <label>Longitud máxima de respuesta (tokens)<input name="adv.maxTokens" type="number" min="50" max="4000" step="50"></label>
       <label>Pasajes del CV como contexto<input name="adv.k" type="number" min="1" max="10"></label>
@@ -56,6 +60,16 @@
       <label class="chk"><input name="adv.remember" type="checkbox"> Recordar la clave en este navegador (si no, solo esta sesión)</label>
     </div>
   </details>
+
+  <fieldset><legend>Lectura en voz alta (modo lector de pantalla)</legend>
+    <label class="chk"><input name="voice.auto" type="checkbox"> Leer automáticamente cada respuesta del asistente</label>
+    <label>Voz<select name="voice.name"><option value="">Predeterminada del sistema</option></select></label>
+    <label>Velocidad<input name="voice.rate" type="range" min="0.5" max="2" step="0.1"></label>
+    <label>Tono<input name="voice.pitch" type="range" min="0" max="2" step="0.1"></label>
+    <label>Volumen<input name="voice.volume" type="range" min="0" max="1" step="0.1"></label>
+    <button type="button" id="tv" class="btn ghost">▶ Probar voz</button>
+    <p class="hint">Si ya usas un lector de pantalla (NVDA, JAWS, VoiceOver), deja la lectura automática desactivada para evitar que hablen a la vez.</p>
+  </fieldset>
 
   <div class="actions">
     <button type="submit" class="btn">Guardar</button>

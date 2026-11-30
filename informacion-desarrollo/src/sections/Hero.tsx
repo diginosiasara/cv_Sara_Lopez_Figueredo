@@ -21,10 +21,12 @@ export function Hero() {
         <div className="row">
           <a className="btn btn-main" href="#contacto">Contacto</a>
           <a className="btn btn-ghost" href="#proyectos">Ver proyectos<ArrowDown size={16} aria-hidden="true" /></a>
-          <button className="btn btn-light" onClick={() => { downloadText('CV-Sara-Lopez-Figueredo-Sainz.txt', buildCV()); setDone(true); }}><Download size={17} aria-hidden="true" />Descargar CV (.txt)</button>
+          <a className="btn btn-light" href="CV-Sara-Lopez-Figueredo-Desarrolladora.pdf" download onClick={() => setDone(true)}><Download size={17} aria-hidden="true" />Descargar CV (PDF)</a>
+          <button className="btn btn-ghost" onClick={() => { downloadText('CV-Sara-Lopez-Figueredo-Sainz.txt', buildCV()); setDone(true); }}>Versión .txt</button>
         </div>
-        <p role="status" className="row" style={{ minHeight: '1.5rem', color: 'var(--accent-2)' }}>{done && <><Check size={16} aria-hidden="true" />CV descargado en texto plano.</>}</p>
+        <p role="status" className="row" style={{ minHeight: '1.5rem', color: 'var(--accent-2)' }}>{done && <><Check size={16} aria-hidden="true" />Descarga iniciada.</>}</p>
         <ul className="chips" aria-label="Ámbitos">{p.badges.map(b => <li key={b} className="tag">{b}</li>)}</ul>
+        <ul className="hashtags" aria-label="Hashtags">{p.hashtags.map(h => <li key={h}>#{h}</li>)}</ul>
       </div>
       <aside className="card on-dark" aria-label="Resumen">
         <div className="photo-wrap">

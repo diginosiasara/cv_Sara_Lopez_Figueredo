@@ -1,6 +1,7 @@
 export const education = [
   { title:'IFCD0110 · Confección y publicación de páginas web', detail:'Certificado de profesionalidad oficial, 560 h (2016): construcción, integración y publicación de sitios web.', meta:'Certificado de profesionalidad' },
   { title:'IFCD0111 · Programación en lenguajes estructurados de aplicaciones de gestión', detail:'Certificado de profesionalidad oficial (2019): programación de aplicaciones de gestión y bases de datos relacionales.', meta:'Certificado de profesionalidad' },
+  { title:'IFCD0112 · Programación con lenguajes orientados a objetos y bases de datos relacionales', detail:'Certificado de profesionalidad oficial que estoy cursando actualmente: programación orientada a objetos y bases de datos relacionales.', meta:'En curso' },
   { title:'Máster en Marketing Digital y Comercio Electrónico · MBA', detail:'Dos másteres de 60 ECTS (EAE Business School / IL3 Universidad de Barcelona): comercio electrónico, dirección de empresas y visión de producto.', meta:'Másteres' },
   { title:'Docencia para el empleo · SSCE0110, SSCE001PO y SSCE002PO', detail:'Habilitación para diseñar e impartir formación, incluida la teleformación como formadora online (2021).', meta:'Docencia' },
   { title:'Formación en Documentación Sanitaria · UAX', detail:'Conocimiento del sector sanitario y de sus sistemas de información.', meta:'En curso' },
