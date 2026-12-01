@@ -9,7 +9,7 @@
 - `Sanitario-Administrativo/css/animaciones.css` + `js/animaciones.js`: animaciones del CV y del catálogo de formación (KPIs, barras que se rellenan, filas).
 - `rutas-del-alma/`: página del proyecto literario *Rutas del Alma: Ecos y Sombras* (estilos en `assets/css/rutas-del-alma.css`, que también da estilo a su sección en la home).
 - `Sanitario-Administrativo/`: CV y catálogo de formación (datos del Excel de baremo).
-- `blog/`: índice con buscador y filtros, 74 artículos (`blog/<slug>/index.html`), páginas por tema (`blog/tema/…`) y `blog/feed.xml` (RSS).
+- `blog/`: índice con buscador y filtros, 75 artículos (`blog/<slug>/index.html`), páginas por tema (`blog/tema/…`) y `blog/feed.xml` (RSS).
 - `assets/`: recursos del blog (`css/`, `js/`, `fonts/`, `img/blog/`, `img/social/blog/`, `img/icons/`). Las rutas son relativas, así que `blog/` y `assets/` deben quedar juntos en la raíz del proyecto.
 - Raíz: `favicon.ico`, `favicon.svg`, `apple-touch-icon.png` y `site.webmanifest` (los usa el blog).
 - URL en GitHub Pages: `https://diginosiasara.github.io/cv_Sara_Lopez_Figueredo/blog/`

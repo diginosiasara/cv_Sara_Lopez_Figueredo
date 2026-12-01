@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-11-30 — Nuevo artículo en el blog
+### Añadido
+- `blog/el-rol-de-la-persona-formadora-en-e-learning/`: artículo visual sobre dinamización y moderación en e-learning (tema Formación profesional, indexable). Incluye infografía, reloj proporcional de la sesión de 5 fases, diagramas SVG (Community of Inquiry y *weaving*), burbujas de preguntas de profundización, comparativa y bibliografía.
+- `assets/css/articulo-visual.css`: componentes nuevos `.vz-clock`, `.vz-fig` (`.vz-venn`, `.vz-weave`), `.vz-bubbles`, `.vz-split` y `.vz-panel--no` (solo añaden clases).
+- Registrado en índice del blog, tema, RSS, sitemaps, `llms-full.txt` e índice del asistente (75 entradas).
+
 ## 2026-11-10 — Auditoría SEO/AEO
 ### Añadido
 - Portada: descripción, canonical, robots, Open Graph, Twitter Cards, JSON-LD (`Person`, `WebSite`, `ProfilePage`), iconos y manifest en el `<head>`.

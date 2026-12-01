@@ -83,6 +83,12 @@ Artículos sobre gestión sanitaria, formación, arquitectura de software, IA lo
 ### Recursos TIC para crear una landing page educativa con gamificación
 Google Sites, Google Forms, Kahoot! y un código QR para montar un pequeño entorno de aprendizaje digital: diseño, datos mínimos, juego con…
 
+### El rol de la persona formadora en e-learning: mucho más que transmitir contenidos
+URL: https://diginosiasara.github.io/cv_Sara_Lopez_Figueredo/blog/el-rol-de-la-persona-formadora-en-e-learning/
+Publicado: 2026-11-30 · Tema: Formación profesional
+Dinamización y moderación: dos funciones del formador online que convierten una plataforma de contenidos en una comunidad de aprendizaje.
+Apartados: Subir contenidos no basta · Combatir el aislamiento con interacción significativa · Tres marcos que sostienen la estrategia · Convertir los foros en espacios de pensamiento crítico · Complementarias e indispensables · Tu aula virtual también cuenta · Bibliografía simplificada
+
 ### Comunicar para participar: competencia digital en comunicación y colaboración
 Una práctica educativa del Área 2 de DigComp: comunicar, compartir y colaborar con situaciones reales, checklist y evaluación basada en la autonomía.
 
@@ -122,7 +128,7 @@ Fantasía transformacional de Sara López-Figueredo Sainz: un viaje por la ident
 
 Secciones: Cinco ideas para mirar hacia dentro · Autoconocimiento · La sombra · La identidad · El inconsciente · La transformación · Más allá de lo evidente · La identidad visible · El sentido · Una brújula psicológica y filosófica · Carl Gustav Jung · Sigmund Freud · Ventana de Johari · Una colección, un universo · Ruta del Alma: Viajes Internos y Despertar · Ecos y Sombras · Qué pretende conseguir · Literario · Psicológico · Educativo · Humano · Del primer indicio a hoy · De dónde nace el proyecto
 
-## Blog «Apuntes de trinchera» (74 artículos)
+## Blog «Apuntes de trinchera» (75 artículos)
 Índice: https://diginosiasara.github.io/cv_Sara_Lopez_Figueredo/blog/ · Feed RSS: https://diginosiasara.github.io/cv_Sara_Lopez_Figueredo/blog/feed.xml
 
 ### Comunicar para participar: competencia digital en comunicación y colaboración
