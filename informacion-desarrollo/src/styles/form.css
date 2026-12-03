@@ -1,0 +1,11 @@
+/* FORMULARIO DE CONTACTO */
+@keyframes spin{to{transform:rotate(360deg)}}
+.cform{display:grid;gap:.9rem;align-content:start}.cform h3{margin:0}
+.cform .two{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+.cform .field{background:rgb(255 255 255/.08);border:2px solid var(--line-d);border-radius:1rem;color:#fff}.cform textarea.field{min-height:7.5rem;resize:vertical;line-height:1.5}
+.cform select.field option{color:#000}.cform .field[aria-invalid=true]{border-color:#ffb4a8}.cform .label{margin-bottom:.3rem}
+.cform .chk{display:flex;gap:.6rem;align-items:flex-start;font-size:.82rem;font-weight:500}.cform .chk input{flex:none;width:1.3rem;height:1.3rem;margin-top:.15rem;accent-color:var(--accent-2)}
+.ferr{display:flex;gap:.3rem;align-items:center;margin-top:.3rem;font-size:.82rem;font-weight:600;color:#ffb4a8}.fcount{text-align:right;font:.7rem var(--mono);opacity:.7}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fstat{min-height:1.4rem;display:flex;gap:.4rem;align-items:center;font-weight:600}.fstat.ok{color:var(--accent-2)}.fstat.err{color:#ffb4a8}.fstat a{color:inherit}
+.cform .btn:disabled{opacity:.7;cursor:wait}.spin{animation:spin 1s linear infinite}

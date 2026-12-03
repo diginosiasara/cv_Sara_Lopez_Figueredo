@@ -1,0 +1,16 @@
+# DigiNOSIA
+
+> Portfolio de desarrollo de Sara López-Figueredo Sainz: software, inteligencia artificial y datos, con conocimiento del sector sanitario.
+
+## Perfil
+- Nombre: Sara López-Figueredo Sainz (marca profesional: DigiNOSIA)
+- Especialidades: desarrollo de software, IA aplicada, ingeniería de datos
+- Ámbitos: HealthTech y EdTech
+- Ubicación: Madrid, España
+
+## Enlaces
+- Portfolio de desarrollo: https://diginosiasara.github.io/cv_Sara_Lopez_Figueredo/informacion-desarrollo/
+- Proyectos: https://diginosiasara.github.io/cv_Sara_Lopez_Figueredo/informacion-desarrollo/proyectos/
+- GitHub: https://github.com/diginosiasara
+- LinkedIn: https://www.linkedin.com/in/diginosia/
+- Web: https://diginosia.com/
