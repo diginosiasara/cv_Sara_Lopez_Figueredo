@@ -15,7 +15,7 @@ def aviso(m): avisos.append(m)
 
 def paginas():
     for p in sorted(glob.glob('**/*.html', recursive=True)):
-        if p.startswith(('_desarrollo/', 'node_modules/', '.git/')): continue
+        if p.startswith(('_desarrollo/', 'node_modules/', '.git/', 'informacion-desarrollo/public/')): continue  # public/ es la fuente de Vite: se publica copiada en la raíz de informacion-desarrollo/
         yield p
 def leer(p): return open(p, encoding='utf8', errors='replace').read()
 def es_aux(p):
@@ -45,6 +45,13 @@ for p in paginas():
             ref = parte.strip().split(' ')[0]
             if ref and not re.match(r'^(https?:|data:)', ref) and not existe(p, ref): err(f'{p}: srcset inexistente → {ref}')
 
+# 1b) recursos referenciados con url() dentro de los CSS locales (fuentes, imágenes)
+for css in glob.glob('**/*.css', recursive=True):
+    if css.startswith(('node_modules/', '_desarrollo/', 'modelo-ia/vendor/')): continue
+    for u in re.findall(r'url\(\s*["\']?([^)"\']+)', leer(css)):
+        if re.match(r'^(https?:|data:|#|//)', u) or '{' in u: continue
+        if not existe(css, u): err(f'{css}: url() inexistente → {u}')
+
 # 2) metadatos de las páginas indexables
 for p, (so, noidx) in datos.items():
     if es_aux(p) or p.startswith('modelo-ia/') or p.startswith('accesibilidad/') or noidx: continue
@@ -70,6 +77,34 @@ for u in urls:
     rel = u[len(BASE):]; f = rel + 'index.html' if (not rel or rel.endswith('/')) else rel
     if not os.path.exists(f): err(f'sitemap: la URL no existe en el proyecto → {u}')
     elif f in vistas_noindex: err(f'sitemap: contiene una página noindex → {u}')
+
+# 3b) páginas indexables que faltan en el sitemap (canonical propia, sin noindex)
+for p, (so, noidx) in datos.items():
+    if es_aux(p) or noidx or p.startswith(('modelo-ia/', 'accesibilidad/')): continue
+    c = so.find('link', rel='canonical')
+    if c and c.get('href', '').startswith(BASE) and c['href'] not in vistos and c['href'] == BASE + (p[:-len('index.html')] if p.endswith('index.html') else p):
+        err(f'sitemap: falta la página indexable {c["href"]}')
+
+# 3c) migas de pan: un único BreadcrumbList por página y coincidente con las migas visibles
+def _breadcrumbs(nodo, out):
+    if isinstance(nodo, list): [_breadcrumbs(x, out) for x in nodo]
+    elif isinstance(nodo, dict):
+        if nodo.get('@type') == 'BreadcrumbList': out.append(nodo)
+        for v in nodo.values():
+            if isinstance(v, (dict, list)): _breadcrumbs(v, out)
+for p, (so, noidx) in datos.items():
+    bcs = []
+    for s in so.find_all('script', type='application/ld+json'):
+        try: _breadcrumbs(json.loads(s.string or ''), bcs)
+        except ValueError: pass
+    nav = so.find('nav', attrs={'aria-label': 'Migas de pan'})
+    if len(bcs) > 1: err(f'{p}: hay {len(bcs)} BreadcrumbList (debe haber uno)')
+    if bcs and not nav: err(f'{p}: BreadcrumbList sin migas visibles')
+    if bcs and nav:
+        ld = [i.get('name') for i in sorted(bcs[0].get('itemListElement', []), key=lambda i: i.get('position', 0))]
+        vis = [li.get_text(' ', strip=True) for li in nav.find_all('li')]
+        if ld != vis: err(f'{p}: las migas visibles {vis} no coinciden con el BreadcrumbList {ld}')
+        if nav.find(attrs={'aria-current': 'page'}) is None: err(f'{p}: las migas no marcan la página actual con aria-current')
 
 # 4) secretos y datos personales
 PATRONES = [(r'\b[0-9]{8}[A-HJ-NP-TV-Z]\b', 'posible DNI'), (r'\b[XYZ][0-9]{7}[A-Z]\b', 'posible NIE'), (r'AIza[0-9A-Za-z_\-]{35}', 'clave de Google'), (r're_[A-Za-z0-9]{20,}', 'clave de Resend'), (r'\bsk-[A-Za-z0-9]{20,}', 'clave tipo OpenAI'), (r'-----BEGIN [A-Z ]*PRIVATE KEY-----', 'clave privada')]

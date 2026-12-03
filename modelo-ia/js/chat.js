@@ -21,7 +21,7 @@
 
   function montar(o) {
     var pagina = o.modo === 'pagina', base = o.base, raiz = o.raiz;
-    Rag.base = raiz; NS.rutas = { base: base, raiz: raiz };
+    Rag.base = raiz; Rag.ruta = w.location.pathname; NS.rutas = { base: base, raiz: raiz };
     var root = el('div', 'mi-root'); root.id = 'mi-root';
     var panel = el('section', 'mi-panel' + (pagina ? ' mi-pagina' : '')); panel.id = 'mi-panel';
     panel.setAttribute('role', pagina ? 'region' : 'dialog'); panel.setAttribute('aria-labelledby', 'mi-t'); if (!pagina) { panel.setAttribute('aria-modal', 'false'); panel.hidden = true; }
@@ -48,7 +48,8 @@
     var bEnviar = btn('mi-enviar', 'Enviar', 'Enviar la pregunta'); bEnviar.type = 'submit';
     form.appendChild(lab); form.appendChild(ta); form.appendChild(bMic); form.appendChild(bEnviar);
     var nota = el('p', 'mi-nota', 'Intro envía · Mayús+Intro, salto de línea · Esc cierra.');
-    vChat.appendChild(log); vChat.appendChild(chips); vChat.appendChild(form); vChat.appendChild(nota);
+    var avisoIA = el('p', 'mi-nota mi-aviso-ia', 'Asistente con inteligencia artificial: puede equivocarse. No escribas datos de pacientes ni información sanitaria identificable. Si conectas un proveedor externo (Gemini, OpenRouter…), tus mensajes se envían a ese proveedor.'); avisoIA.id = 'mi-aviso-ia';
+    vChat.appendChild(log); vChat.appendChild(chips); vChat.appendChild(form); vChat.appendChild(avisoIA); vChat.appendChild(nota);
 
     /* ---- ajustes y avisos ---- */
     var sr = el('div', 'mi-vh'); sr.setAttribute('role', 'status'); sr.setAttribute('aria-live', 'polite');

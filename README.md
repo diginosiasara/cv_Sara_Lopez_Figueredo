@@ -76,7 +76,7 @@
 ### Asistente DigiNOSIA · `modelo-ia/` (15-nov-2026)
 - Botón con el avatar en 89 páginas (y chat a pantalla completa en `modelo-ia/index.html`). Por defecto **busca** en el contenido de la web sin IA; se puede **conectar un modelo** (Ollama, LM Studio, llama.cpp, Gemini, OpenRouter u otro servidor compatible con OpenAI) mediante **perfiles de configuración** y **lee las respuestas en voz alta**. Guía completa y solución de problemas en `modelo-ia/README.md`.
 - **IA integrada en el navegador** (sin Ollama ni programas aparte): WebLLM + WebGPU, con la librería y los `.wasm` empaquetados; los pesos del modelo se descargan una vez de Hugging Face o se empaquetan con `modelo-ia/scripts/descargar_modelo.py`. También IA integrada de Chrome. Detalles y límites en `modelo-ia/README.md`.
-- Mantenimiento: tras cambiar contenidos, `python3 modelo-ia/scripts/construir_indice.py`. Las pruebas están en `modelo-ia/tests/` y se ejecutan en GitHub Actions.
+- Mantenimiento: tras cambiar contenidos, `python3 modelo-ia/scripts/construir_indice.py` (único generador; el portfolio de desarrollo se exporta antes con `node informacion-desarrollo/scripts/exportar-conocimiento.mjs`). Documentación de trabajo y hoja de ruta en `doc/`. Las pruebas están en `modelo-ia/tests/` y se ejecutan en GitHub Actions.
 
 ### Control de calidad (15-nov-2026)
 - `python3 scripts/comprobar_sitio.py` (también en `.github/workflows/calidad.yml`): enlaces y recursos rotos, canonical, metadatos, JSON-LD, páginas `noindex` dentro del sitemap, DNI/NIE y claves publicados, y que el índice del asistente esté al día. Con `--publicacion` exige que no se publiquen `_desarrollo/` ni `.git`.

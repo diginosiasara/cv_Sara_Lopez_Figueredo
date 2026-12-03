@@ -1,0 +1,6 @@
+/* Fuentes autoalojadas de /informacion-desarrollo/ (sustituyen a Google Fonts) */
+@font-face{font-family:"Atkinson Hyperlegible";src:url(../../accesibilidad/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(../../accesibilidad/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(../../assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fraunces-latin-opsz-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Sora;src:url(sora-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}

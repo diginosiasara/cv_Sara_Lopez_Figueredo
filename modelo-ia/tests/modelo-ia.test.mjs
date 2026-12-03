@@ -82,3 +82,18 @@ test('Config: claves solo en sesión por defecto; exportación sin claves; lími
   assert.ok(sessionStorage.getItem('modeloia:v1:claves').includes('secreta')); assert.ok(!localStorage.getItem('modeloia:v1:claves').includes('secreta')); assert.ok(!Config.exportar().includes('secreta'));
   assert.equal(Config.guardar({ ...p, temperatura: 99, contexto: 99 }).temperatura, 1.5); assert.equal(Config.perfiles().find((x) => x.id === p.id).contexto, 8);
 });
+
+test('RAG: prioriza el área de la página actual sin limitar el resto del conocimiento', () => {
+  globalThis.window = globalThis; const js = fs.readFileSync(new URL('../data/indice.js', import.meta.url), 'utf8'); (0, eval)(js);
+  const I = Rag.preparar(globalThis.ASISTENTE_INDICE); Rag.base = 'https://x/';
+  const primera = (ruta, q) => { Rag.ruta = ruta; I._areas = null; return Rag.contexto(q, 4).fragmentos[0]; };
+  assert.equal(primera('/cv/informacion-desarrollo/', 'experiencia').tipo, 'Desarrollo');
+  assert.equal(primera('/cv/Sanitario-Administrativo/', 'experiencia').tipo, 'CV sanitario');
+  assert.equal(primera('/cv/docencia/', 'experiencia').tipo, 'Docencia');
+  Rag.ruta = '/cv/informacion-desarrollo/'; I._areas = null;
+  assert.deepEqual(Rag.areasActuales(I), ['desarrollo']);
+  const otra = Rag.contexto('codificación CIE-10', 4).fragmentos; /* consulta de otra área: sigue habiendo resultados */
+  assert.ok(otra.length >= 3 && otra.every((f) => /cie/i.test(f.texto + f.titulo + f.url)));
+  Rag.ruta = '/cv/blog/tema/teleasistencia/'; I._areas = null; assert.deepEqual(Rag.areasActuales(I), ['social']);
+  Rag.ruta = ''; I._areas = null; assert.deepEqual(Rag.areasActuales(I), []);
+});

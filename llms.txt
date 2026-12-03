@@ -6,6 +6,7 @@
 - [Portada y perfil profesional](https://diginosiasara.github.io/cv_Sara_Lopez_Figueredo/): experiencia en 7 capas, propuesta de valor, áreas profesionales y contacto.
 - [CV sanitario-administrativo](https://diginosiasara.github.io/cv_Sara_Lopez_Figueredo/Sanitario-Administrativo/): experiencia en el SERMAS, formación y proyectos (CodiSalud).
 - [CV docencia](https://diginosiasara.github.io/cv_Sara_Lopez_Figueredo/docencia/): docente acreditada en el Registro de Formadores de la Comunidad de Madrid.
+- [CV desarrollo](https://diginosiasara.github.io/cv_Sara_Lopez_Figueredo/informacion-desarrollo/): desarrollo de software, IA aplicada, datos y automatización; proyectos y tecnologías.
 
 ## Blog «Apuntes de trinchera»
 - [Índice del blog](https://diginosiasara.github.io/cv_Sara_Lopez_Figueredo/blog/): artículos con buscador y filtros por tema.

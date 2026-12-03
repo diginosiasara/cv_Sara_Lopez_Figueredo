@@ -13,8 +13,19 @@
   function tokens(t) { return norm(t).split(/[^a-z0-9ñ+#.]+/).map(function (x) { return x.replace(/^[.]+|[.]+$/g, ''); }).filter(function (x) { return x && x.length > 1 && !stopSet[x]; }).map(stem); }
   var GENERICAS = tokens('curso cursos formacion formaciones certificado certificados hora horas titulo titulos');
 
+  /* Áreas por página de tema del blog (misma tabla que AREA_TEMA en scripts/construir_indice.py). */
+  var AREA_TEMA = { 'arquitectura-de-software': 'desarrollo', 'embeddings-y-pln': 'desarrollo', 'ia-local': 'desarrollo', 'codificacion-cie-10-es': 'sanidad', 'documentacion-sanitaria': 'sanidad', 'salud-y-organizacion': 'sanidad', 'sistemas-de-informacion-sanitaria': 'sanidad', 'formacion-profesional': 'docencia', 'trayectoria-docente': 'docencia', 'teleasistencia': 'social' };
+  var BONUS_AREA = 1.3; /* prioriza, no filtra: el conocimiento de las demás áreas sigue disponible */
+
   var Rag = {
-    tokens: tokens, norm: norm, indice: null, base: '',
+    tokens: tokens, norm: norm, indice: null, base: '', ruta: '',
+    /* Áreas de la página actual (Rag.ruta = location.pathname): por la entrada del índice o por la página de tema del blog. */
+    areasActuales: function (I) {
+      if (I._areas) return I._areas; var r = Rag.ruta || '', out = [], m = r.match(/\/blog\/tema\/([a-z0-9-]+)\/?/);
+      if (m) { if (AREA_TEMA[m[1]]) out = [AREA_TEMA[m[1]]]; }
+      else I.paginas.forEach(function (p) { if (p.u && p.a && (r.slice(-p.u.length) === p.u || r.slice(-p.u.length - 'index.html'.length) === p.u + 'index.html')) out = out.concat(p.a); });
+      out = out.filter(function (x) { return x !== 'global' && x !== 'creativo'; }); I._areas = out; return out;
+    },
     preparar: function (I) {
       var df = {};
       I.chunks.forEach(function (c) {
@@ -40,7 +51,7 @@
     idf: function (x) { var I = Rag.indice; return Math.log(1 + (I.N + 1) / ((I.df[x] || 0) + 0.5)); },
     buscar: function (q, I) {
       I = I || Rag.indice; var qt = tokens(q); if (!I || !qt.length) return { paginas: [], cursos: [], qt: qt };
-      var qn = norm(q).replace(/[^a-z0-9ñ+#. ]/g, ' ').replace(/\s+/g, ' ').trim(), puntos = [];
+      var qn = norm(q).replace(/[^a-z0-9ñ+#. ]/g, ' ').replace(/\s+/g, ' ').trim(), puntos = [], areas = Rag.areasActuales(I);
       I.chunks.forEach(function (c) {
         var s = 0, hit = 0;
         qt.forEach(function (x) {
@@ -48,7 +59,9 @@
           if (tf) { s += wi * (1 + Math.log(tf)); hit++; } if (ti) { s += wi * 1.6; if (!tf) hit++; }
         });
         if (!hit) return; s *= 0.6 + 0.4 * (hit / qt.length);
-        if (qt.length > 1 && norm(c[1]).indexOf(qn) > -1) s *= 1.5; puntos.push({ c: c, s: s });
+        if (qt.length > 1 && norm(c[1]).indexOf(qn) > -1) s *= 1.5;
+        if (areas.length) { var pa = I.paginas[c[0]].a || []; if (areas.some(function (x) { return pa.indexOf(x) > -1; })) s *= BONUS_AREA; }
+        puntos.push({ c: c, s: s });
       });
       puntos.sort(function (a, b) { return b.s - a.s; });
       var cur = [], qc = qt.filter(function (x) { return GENERICAS.indexOf(x) < 0; });

@@ -1,5 +1,24 @@
 # Historial de cambios
 
+## 2026-12-01 — Auditoría, saneamiento y asistente con índice único
+### Añadido
+- `doc/`: auditoría, decisiones, cambios, hoja de ruta y runbooks.
+- `.github/workflows/calidad.yml`: comprobador, pruebas del asistente y exportación al día.
+- `informacion-desarrollo/scripts/exportar-conocimiento.mjs` y `modelo-ia/data/fuentes/desarrollo.json`.
+- Campo `a` (áreas) en cada página del índice del asistente; `informacion-desarrollo/` incluido.
+- `Sanitario-Administrativo/css/fuentes.css` y fuentes de proyectos autoalojadas.
+### Cambiado
+- `sitemap.xml` con desarrollo y proyectos (71 URL); canonical y `og:url` en proyectos.
+- `scripts/comprobar_sitio.py`: ignora `informacion-desarrollo/public/` y exige que toda página indexable esté en el sitemap y que los `url()` de los CSS locales existan.
+- `scripts/generar_migas.py`, `scripts/migas.json`, `assets/css/migas.css`: migas y `BreadcrumbList` en sanitario, docencia y proyectos; migas visibles en `blog/index.html`.
+- Prioridad por área en `modelo-ia/js/rag.js` (sin filtrar) con prueba; aviso de IA en el panel del asistente.
+- Portada: botón «CV Desarrollo» y enlace «Desarrollo» en la tarjeta de CVs (HTML prerenderizado y `assets/js/app.js`); `llms.txt` y `llms-full.txt` incluyen el CV de desarrollo.
+- Fuentes autoalojadas también en `docencia/` y `informacion-desarrollo/`.
+### Eliminado
+- `assets/asistente/` y `scripts/construir_indice_asistente.py` (ninguna página los cargaba).
+- Google Fonts en el CV sanitario y en proyectos.
+- `cv-fuente.html` de la carpeta pública (movido a `_desarrollo/`).
+
 ## 2026-11-30 — Nuevo artículo en el blog
 ### Añadido
 - `blog/el-rol-de-la-persona-formadora-en-e-learning/`: artículo visual sobre dinamización y moderación en e-learning (tema Formación profesional, indexable). Incluye infografía, reloj proporcional de la sesión de 5 fases, diagramas SVG (Community of Inquiry y *weaving*), burbujas de preguntas de profundización, comparativa y bibliografía.

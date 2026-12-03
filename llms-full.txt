@@ -120,6 +120,12 @@ Docente acreditada en el Registro de Formadores de la Comunidad de Madrid (28/01
 
 Secciones: AULA VIRTUAL DOCENTE · MODALIDAD & OBJETIVO DOCENTE · Enseñar es diseñar experiencias que transforman · Aprendizaje activo · Acompañamiento individualizado · Aula virtual viva · Evaluación competencial · Base multidisciplinar: empresa, marketing, sanidad y diseño · Contacto directo • Solo email · Timeline docente · Evidencias oficiales de mi práctica docente · Certificado de Funciones Docentes · Acreditación como Tutora FUNDAE · Base académica universitaria que sustenta mi docencia · MBA – Dirección y Administración de Empresas · Máster en Marketing Digital y Comercio Electrónico · Técnico Superior en Documentación Sanitaria · Registro Estatal de Formación Profesional - Ministerio · Grados E y D - Formación Profesional · Grados C y B - Certificados Profesionales · Acreditación de competencias asociadas a experiencia (ECP) · 87 acreditaciones verificadas y vigentes · Distribución por familias profesionales · Fichas de asignatura — 87 acreditaciones · Adjunto a la dirección
 
+## CV desarrollo
+URL: https://diginosiasara.github.io/cv_Sara_Lopez_Figueredo/informacion-desarrollo/
+Desarrollo de software, aplicaciones inteligentes e integración de IA. Proyectos de ingeniería de datos, automatización y tecnología aplicada a sanidad y educación.
+
+Proyectos adicionales: https://diginosiasara.github.io/cv_Sara_Lopez_Figueredo/informacion-desarrollo/proyectos/
+
 ## Rutas del Alma: Ecos y Sombras
 URL: https://diginosiasara.github.io/cv_Sara_Lopez_Figueredo/rutas-del-alma/
 Web oficial: https://diginosiasara.github.io/rutas-del-alma/index.html

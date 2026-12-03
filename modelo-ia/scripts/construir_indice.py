@@ -15,21 +15,55 @@ def tipo(p):
     if p.startswith('Sanitario-Administrativo/'): return 'CV sanitario'
     if p.startswith('docencia/'): return 'Docencia'
     if p.startswith('rutas-del-alma/'): return 'Rutas del Alma'
+    if p in ('informacion-desarrollo/index.html', 'informacion-desarrollo/proyectos/index.html'): return 'Desarrollo'
     if p.startswith('blog/') and p.count('/') == 2: return 'Blog'
     return None  # índice del blog, temas, etc.: listados duplicados
 
 def limpiar(t): return re.sub(r'\s+', ' ', t).strip()
 
+# Áreas profesionales (campo «a» de cada página): permiten priorizar según la sección que visita el usuario
+# sin limitar el acceso al conocimiento global. Las áreas del blog se deducen de sus páginas de tema.
+AREA_TIPO = {'Portada': ['global'], 'CV sanitario': ['sanidad'], 'Docencia': ['docencia'], 'Desarrollo': ['desarrollo'], 'Rutas del Alma': ['creativo']}
+AREA_TEMA = {  # blog/tema/<slug>/ → área
+    'arquitectura-de-software': 'desarrollo', 'embeddings-y-pln': 'desarrollo', 'ia-local': 'desarrollo',
+    'codificacion-cie-10-es': 'sanidad', 'documentacion-sanitaria': 'sanidad', 'salud-y-organizacion': 'sanidad', 'sistemas-de-informacion-sanitaria': 'sanidad',
+    'formacion-profesional': 'docencia', 'trayectoria-docente': 'docencia', 'teleasistencia': 'social'}
+FUENTE_DESARROLLO = 'modelo-ia/data/fuentes/desarrollo.json'  # generado por informacion-desarrollo/scripts/exportar-conocimiento.mjs
+
+def areas_blog():
+    """slug de artículo → lista de áreas, según las páginas de tema que lo enlazan."""
+    res = collections.defaultdict(set)
+    for tema, area in AREA_TEMA.items():
+        f = f'blog/tema/{tema}/index.html'
+        if not os.path.exists(f): continue
+        so = BeautifulSoup(open(f, encoding='utf8', errors='replace').read(), 'lxml')
+        for a in so.find_all('a', href=True):
+            m = re.search(r'(?:^|/)blog/([a-z0-9-]+)/(?:index\.html)?$', a['href'])
+            if m and m.group(1) != 'tema': res[m.group(1)].add(area)
+    return {k: sorted(v) for k, v in res.items()}
+
+def areas_de(p, mapa_blog):
+    k = tipo(p)
+    if k == 'Blog': return mapa_blog.get(p.split('/')[1], [])
+    return AREA_TIPO.get(k, [])
+
 def paginas():
     for p in sorted(glob.glob('**/*.html', recursive=True)):
         b = os.path.basename(p)
-        if p.startswith(('_desarrollo', 'accesibilidad', 'docs', 'modelo-ia', 'node_modules')) or b.startswith('google') or re.fullmatch(r'\d{3}\.html', b) or b == '404.html': continue
+        if p.startswith(('_desarrollo', 'accesibilidad', 'docs', 'doc/', 'modelo-ia', 'node_modules', 'informacion-desarrollo/public')) or b.startswith('google') or re.fullmatch(r'\d{3}\.html', b) or b == '404.html': continue
         if tipo(p): yield p
 
 def construir():
     pags, chunks, vistos = [], [], collections.Counter()
     crudos = []
+    mapa_blog = areas_blog()
     for p in paginas():
+        if p == 'informacion-desarrollo/index.html' and os.path.exists(FUENTE_DESARROLLO):
+            # app compilada (React): su texto no está en el HTML; se lee del JSON exportado desde src/data
+            fu = json.load(open(FUENTE_DESARROLLO, encoding='utf8'))
+            idx = len(pags); pags.append({'t': fu['titulo'], 'u': fu['url'], 'k': 'Desarrollo', 'd': fu['descripcion'], 'a': ['desarrollo']})
+            for fr in fu['fragmentos']: crudos.append([idx, fr['t'], fr['h'], fr['a']])
+            continue
         so = BeautifulSoup(open(p, encoding='utf8', errors='replace').read(), 'lxml')
         titulo = limpiar((so.title.string if so.title and so.title.string else p)).split('|')[0].strip()
         d = so.find('meta', attrs={'name': 'description'}); desc = limpiar(d['content']) if d and d.get('content') else ''
@@ -39,8 +73,8 @@ def construir():
         main = so.find('main') or so.body
         if not main: continue
         url = p[:-len('index.html')] if p.endswith('index.html') else p
-        titulo = {'Portada': 'Portada · perfil profesional', 'CV sanitario': 'CV sanitario-administrativo', 'Docencia': 'CV de docencia'}.get(tipo(p), titulo)
-        idx = len(pags); pags.append({'t': titulo, 'u': url, 'k': tipo(p), 'd': desc})
+        titulo = {'Portada': 'Portada · perfil profesional', 'CV sanitario': 'CV sanitario-administrativo', 'Docencia': 'CV de docencia'}.get(tipo(p), titulo) if p != 'informacion-desarrollo/proyectos/index.html' else 'CV de desarrollo · proyectos'
+        idx = len(pags); pags.append({'t': titulo, 'u': url, 'k': tipo(p), 'd': desc, 'a': areas_de(p, mapa_blog)})
         enc, anc, buf = titulo, '', ''
         def vaciar():
             nonlocal buf

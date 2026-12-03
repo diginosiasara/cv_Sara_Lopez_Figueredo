@@ -112,3 +112,4 @@
 @media print{.mi-fab-root,.mi-root{display:none!important}}
 /* Si el panel de accesibilidad activa el alto contraste, mantener legibles los controles propios */
 html.a11y-hc .mi-enviar,html.a11y-hc .mi-btn--p{border:2px solid #fff!important}
+.mi-aviso-ia{padding-bottom:.35rem;line-height:1.35}
