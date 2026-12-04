@@ -1,9 +1,0 @@
-/* RUTA TÉCNICA: línea vertical con hitos por año y color por tipo. */
-.route{position:relative;display:grid;gap:1rem;max-width:56rem;padding-left:4.2rem}
-.route::before{content:"";position:absolute;left:1.45rem;top:.5rem;bottom:.5rem;width:3px;border-radius:3px;background:linear-gradient(var(--accent-2),var(--gold),#6f8bff,#e07be0);transform-origin:top;animation:gy 1.8s ease both}
-@keyframes gy{from{transform:scaleY(0)}}
-.route>li{position:relative}
-.yr{position:absolute;left:-4.2rem;top:.9rem;display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--navy);color:#fff;font:700 .74rem var(--mono);border:3px solid var(--c,var(--accent-2));box-shadow:0 0 0 5px var(--surface)}
-.k-cert{--c:var(--gold)}.k-curso{--c:var(--accent-2)}.k-ia{--c:#6f8bff}.k-docencia{--c:#e07be0}
-.route .card{border-left:4px solid var(--c)}.route .card h3{margin-block:.6rem .2rem;font-size:1.1rem}
-.hrs{font:700 .85rem var(--mono);color:var(--accent)}
