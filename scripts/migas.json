@@ -1,0 +1,8 @@
+{
+  "base": "https://diginosiasara.github.io/cv_Sara_Lopez_Figueredo/",
+  "paginas": {
+    "Sanitario-Administrativo/index.html": [["Inicio", ""], ["Administración sanitaria", null]],
+    "docencia/index.html": [["Inicio", ""], ["Docencia", null]],
+    "informacion-desarrollo/proyectos/index.html": [["Inicio", ""], ["Desarrollo informático", "informacion-desarrollo/"], ["Proyectos", null]]
+  }
+}

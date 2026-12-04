@@ -1,0 +1,14 @@
+/* BASE: reset, tipografía y foco. Sin lógica de componentes. */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/var(--lh) var(--font-body);letter-spacing:var(--ls);word-spacing:var(--ws);overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,8vw,5rem)} h2{font-size:clamp(1.9rem,4.5vw,3.2rem)} h3{font-size:1.25rem}
+p{margin:0;max-width:68ch;text-wrap:pretty} ul,ol,dl,dd{margin:0;padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.2em} svg{flex:none}
+:focus-visible{outline:.22rem solid var(--ring);outline-offset:.22rem;border-radius:.3rem}
+::selection{background:var(--accent-2);color:#052a28}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:1rem;top:-6rem;z-index:200;background:var(--gold);color:#2b1a02;padding:.8rem 1.1rem;border-radius:.6rem;font-weight:700}
+.skip:focus{top:1rem}
+main:focus{outline:none}

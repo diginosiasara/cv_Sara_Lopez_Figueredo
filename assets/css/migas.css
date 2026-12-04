@@ -1,0 +1,9 @@
+/* Migas de pan de las páginas principales (el blog usa .breadcrumb en main.*.css). Hereda color y tipografía de cada página. */
+.migas{max-width:1280px;margin:0 auto;padding:.75rem 1.25rem 0;font-size:.8125rem;line-height:1.5}
+.migas ol{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;list-style:none;margin:0;padding:0}
+.migas li+li::before{content:"/";margin-right:.5rem;opacity:.55}
+.migas a{display:inline;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0!important;font:inherit!important;color:inherit!important;opacity:.85;text-decoration:underline;text-underline-offset:2px}
+.migas a:hover,.migas a:focus-visible{opacity:1}
+.migas [aria-current="page"]{font-weight:600;overflow-wrap:anywhere}
+@media(min-width:1024px){.migas{padding-inline:2rem}}
+@media print{.migas{display:none}}
